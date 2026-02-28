@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="card-1">
+        <div class="left" style="border-right: 1px solid rgba(165, 164, 164, 0.322); padding-right: 15px;">
+            <img src="item.png" alt="">
+        </div>
+        <div class="right">
+            <div class="details">
+                <h2>App Watch</h2>
+                <p>Larem iqsum Lorem Iqsum Larem iqsum Lorem Iqsum</p>
+            </div>
+            <div class="amount-container">
+                <div class="left">
+                    <h2><span>R00.00</span></h2>
+                </div>
+                <div class="right">
+                    <div class="amount">
+                        <button class="btn-1" id="subtractBtn">-</button>
+                        <span id="counterValue">001</span>
+                        <button class="btn-2" id="addBtn">+</button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-2">
+        <div class="left">
+            <img src="item.png" alt="">
+        </div>
+        <div class="right">
+            <div class="details-2">
+                <h2>App Watch</h2>
+                <p>Larem iqsum Lorem Iqsum Larem iqsum Lorem Iqsum</p>
+            </div>
+            <div class="amount-container">
+                <div class="left">
+                    <h2><span>R00.00</span></h2>
+                </div>
+                <div class="right">
+                    <div class="amount">
+                        <button class="btn-1" id="subtractBtn">-</button>
+                        <span id="counterValue">001</span>
+                        <button class="btn-2" id="addBtn">+</button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const subtractBtn = document.getElementById('subtractBtn');
+        const addBtn = document.getElementById('addBtn');
+        const counterValue = document.getElementById('counterValue');
+        
+        // Configuration
+        const config = {
+            minValue: 0,
+            maxValue: 10,
+            initialValue: 1,
+            step: 1
+        };
+
+        // Initialize counter
+        let currentValue = config.initialValue;
+        counterValue.textContent = currentValue.toString().padStart(3, '0');
+        updateButtonStates();
+
+        // Add button click handler
+        addBtn.addEventListener('click', () => {
+            if (currentValue < config.maxValue) {
+                currentValue += config.step;
+                updateDisplay();
+                updateButtonStates();
+            }
+        });
+
+        // Subtract button click handler
+        subtractBtn.addEventListener('click', () => {
+            if (currentValue > config.minValue) {
+                currentValue -= config.step;
+                updateDisplay();
+                updateButtonStates();
+            }
+        });
+
+        // Update display with animation
+        function updateDisplay() {
+            counterValue.textContent = currentValue.toString().padStart(3, '0');
+            
+            // Add animation class
+            counterValue.classList.add('changing');
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                counterValue.classList.remove('changing');
+            }, 300);
+        }
+
+        // Update button states (enable/disable)
+        function updateButtonStates() {
+            subtractBtn.disabled = currentValue <= config.minValue;
+            addBtn.disabled = currentValue >= config.maxValue;
+        }
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '+' || e.key === '=') {
+                e.preventDefault();
+                addBtn.click();
+            } else if (e.key === '-' || e.key === '_') {
+                e.preventDefault();
+                subtractBtn.click();
+            }
+        });
+
+        // // Optional: Touch/Mobile support with long press
+        // let longPressTimer;
+        // const longPressDelay = 1000; // ms
+
+        // function startLongPress(action) {
+        //     clearInterval(longPressTimer);
+        //     longPressTimer = setInterval(() => {
+        //         action();
+        //     }, 100); // Repeat every 100ms
+        // }
+
+        // function stopLongPress() {
+        //     clearInterval(longPressTimer);
+        // }
+
+        // // Add long press for add button
+        // addBtn.addEventListener('mousedown', () => startLongPress(() => addBtn.click()));
+        // addBtn.addEventListener('touchstart', () => startLongPress(() => addBtn.click()));
+        
+        // // Add long press for subtract button
+        // subtractBtn.addEventListener('mousedown', () => startLongPress(() => subtractBtn.click()));
+        // subtractBtn.addEventListener('touchstart', () => startLongPress(() => subtractBtn.click()));
+
+        // // Stop long press on release
+        // document.addEventListener('mouseup', stopLongPress);
+        // document.addEventListener('touchend', stopLongPress);
+        // document.addEventListener('touchcancel', stopLongPress);
+
+        // Optional: Reset function
+        function resetCounter() {
+            currentValue = config.initialValue;
+            updateDisplay();
+            updateButtonStates();
+        }
+
+        // Optional: Expose reset function globally if needed
+        window.resetCounter = resetCounter;
+    </script>
+</body>
+</html>
